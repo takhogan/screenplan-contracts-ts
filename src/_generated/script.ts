@@ -161,9 +161,9 @@ export interface ScriptActionAsset {
 }
 export interface ScriptProps {
   /**
-   * Target execution system for a Script/ScriptAction. Matches the prefix of the device id the action was recorded against: adb for avd:, bluestacks: and adb: devices, kvm for pikvm:, ios for an iPhone or iPad attached by USB (ios:<udid>), and python for the host desktop.
+   * actionData.targetSystem. From interface version 23, the slot the action acts on (SlotName), 'host' (always this controller's own screen, never bound), 'none' (no device) or '' (= device0). Up to version 22, a SystemName driver type; readers migrate those (python and kvm to desktop0, or python to host in a script that mixes python and kvm; adb and ios to phone0).
    */
-  targetSystem: "python" | "adb" | "kvm" | "ios" | "none";
+  targetSystem: string | ("host" | "none" | "") | ("python" | "adb" | "kvm" | "ios" | "none");
   width: number;
   height: number;
   scriptMode: "train" | "test" | "prod";
@@ -189,6 +189,10 @@ export interface ScriptProps {
    */
   rowIDCounter?: number;
   agentTool?: AgentToolManifest;
+  /**
+   * Interface version 23+: the device slots the script's actions use (and the parent slots its scriptReference deviceMaps use), in slot order, kept in step with the actions by @screenplan/script-vcs syncDeviceSlots. Listed means required: every slot except device0 and desktop0 must be bound when a run starts. host and none are never listed.
+   */
+  devices?: DeviceSlotEntry[];
   [k: string]: unknown;
 }
 /**
@@ -240,5 +244,16 @@ export interface AgentToolManifest {
  * A JSON Schema for one input or output value, such as { "type": "string", "description": "…" }. Any JSON Schema keyword is allowed.
  */
 export interface AgentToolValueSchema {
+  [k: string]: unknown;
+}
+export interface DeviceSlotEntry {
+  /**
+   * A device slot (interface version 23+): a kind plus an index, device0, desktop0, phone1, tablet0... The kind is a hint for what to bind there (device: any; desktop: the host or a PiKVM; phone and tablet: adb or iOS devices). The run binds each slot to a real device. device0 and desktop0, left unbound, are the host's own desktop; every other slot a script lists must be bound when the run starts.
+   */
+  slot: string;
+  /**
+   * A hint for whoever binds the slot: 'the Android phone with the app signed in'.
+   */
+  description?: string;
   [k: string]: unknown;
 }
