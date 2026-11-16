@@ -18,9 +18,17 @@ export interface ScriptActionLog {
    */
   name: string;
   /**
-   * Target execution system for a Script/ScriptAction. Matches the prefix of the device id the action was recorded against: adb for avd:, bluestacks: and adb: devices, kvm for pikvm:, ios for an iPhone or iPad attached by USB (ios:<udid>), and python for the host desktop.
+   * actionData.targetSystem. From interface version 23, the slot the action acts on (SlotName), 'host' (always this controller's own screen, never bound), 'none' (no device) or '' (= device0). Up to version 22, a SystemName driver type; readers migrate those (python and kvm to desktop0, or python to host in a script that mixes python and kvm; adb and ios to phone0).
    */
-  target_system: "python" | "adb" | "kvm" | "ios" | "none";
+  target_system: string | ("host" | "none" | "") | ("python" | "adb" | "kvm" | "ios" | "none");
+  /**
+   * The slot the action resolved to after its script's deviceMaps (phone0, desktop0, host), or null for an action that needs no device. Absent in logs from before device slots.
+   */
+  device_slot?: string | null;
+  /**
+   * The device that slot was bound to for the run ('host' for the host's own desktop), or null for an action that needs no device. Absent in logs from before device slots.
+   */
+  device_id?: string | null;
   script_name?: string | null;
   script_log_folder?: string | null;
   script_counter: number;

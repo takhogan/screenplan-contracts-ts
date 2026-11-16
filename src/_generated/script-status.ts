@@ -39,6 +39,12 @@ export interface ScriptStatus {
       }
     | string
     | null;
+  /**
+   * Device slots: the run's bindings, slot to device id ({ "phone0": "avd:Pixel_7" }). The controller passes each as --device slot=id. device_details, when set alongside, is a bare value for an older controller (its type's default slot).
+   */
+  device_bindings?: {
+    [k: string]: string;
+  } | null;
   system_script?: boolean;
   /**
    * Script constants/arguments. TODO: tighten once arg shape is finalized.
