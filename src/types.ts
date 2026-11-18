@@ -73,6 +73,8 @@ export const SCRIPT_ACTION_NAMES = [
   "userPromptAction",
   "calendarAction",
   "userSecretManagementAction",
+  "interactDeviceAction",
+  /** Up to interface version 23; migrateV23ToV24 renames it interactDeviceAction. */
   "interactApplicationAction",
 ] as const;
 

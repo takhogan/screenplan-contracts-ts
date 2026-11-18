@@ -288,6 +288,9 @@ export interface ScriptReferenceData {
      * actionData.targetSystem. From interface version 23, the slot the action acts on (SlotName), 'host' (always this controller's own screen, never bound), 'none' (no device) or '' (= device0). Up to version 22, a SystemName driver type; readers migrate those (python and kvm to desktop0, or python to host in a script that mixes python and kvm; adb and ios to phone0).
      */
     targetSystem: string | ("host" | "none" | "") | ("python" | "adb" | "kvm" | "ios" | "none");
+    /**
+     * The called script: a ScreenPlan name (see script.schema.json scriptName).
+     */
     scriptName: string;
     scriptAttributes?: ("searchAreaErrorHandler" | "searchAreaObjectHandler" | "searchAreaExcluded")[];
     branchingBehavior?: "firstMatch" | "attemptAllBranches";
@@ -629,13 +632,22 @@ export interface UserSecretManagementActionData {
     userSecretActionType?: "getSecret" | "updateSecret";
     [k: string]: unknown;
 }
-export interface InteractApplicationActionData {
+/**
+ * interactDeviceAction: starts or stops an application on the targetSystem device, or the device itself. Up to interface version 23 the action was interactApplicationAction, with actionType start, stop or list; migrateV23ToV24 renames it and maps start to startApplication and stop to stopApplication.
+ */
+export interface InteractDeviceActionData {
     /**
      * actionData.targetSystem. From interface version 23, the slot the action acts on (SlotName), 'host' (always this controller's own screen, never bound), 'none' (no device) or '' (= device0). Up to version 22, a SystemName driver type; readers migrate those (python and kvm to desktop0, or python to host in a script that mixes python and kvm; adb and ios to phone0).
      */
     targetSystem: string | ("host" | "none" | "") | ("python" | "adb" | "kvm" | "ios" | "none");
-    actionType?: "start" | "stop" | "list";
+    actionType?: "startApplication" | "stopApplication" | "startDevice" | "stopDevice" | "start" | "stop" | "list";
+    /**
+     * For startApplication: an activity on adb, arguments on a desktop. Unused otherwise.
+     */
     actionPayload?: string;
+    /**
+     * For startApplication and stopApplication: a package on adb, a program or process name on a desktop. Unused for startDevice and stopDevice.
+     */
     applicationName?: string;
     [k: string]: unknown;
 }

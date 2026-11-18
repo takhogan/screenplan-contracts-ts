@@ -53,6 +53,7 @@ export type ScriptAction = {
     | "userPromptAction"
     | "calendarAction"
     | "userSecretManagementAction"
+    | "interactDeviceAction"
     | "interactApplicationAction";
   /**
    * UI-only: icon descriptor (one of imageIcon|symbolIcon|svgIcon|textIcon|customIcon|blankIcon|gridIcon). Image references are persisted as relative paths or null.
@@ -112,6 +113,9 @@ export type ScriptAction = {
  * Top-level Script document as edited in script-studio and executed by ScriptEngine.
  */
 export interface Script {
+  /**
+   * A ScreenPlan name: a letter followed by letters, digits or _ (up to 100), not a Python keyword (isScreenPlanName in @screenplan/script-vcs, screenplan_contracts.names). Checked where a name is created or changed; scripts saved under an older name keep it until renamed.
+   */
   scriptName: string;
   actionRows: ScriptActionRow[];
   props: ScriptProps;

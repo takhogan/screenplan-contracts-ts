@@ -10,7 +10,7 @@ export type ScriptActionResult =
   | ColorCompareResult
   | ImageToTextResult
   | KeyboardResult
-  | InteractApplicationResult
+  | InteractDeviceResult
   | OtherActionResult;
 export type Format = "screenplan.action-result";
 /**
@@ -40,6 +40,10 @@ export type InputAt = Timestamp | null;
  * @maxItems 3
  */
 export type Color = [number, number, number];
+/**
+ * interactApplicationAction in runs of scripts before interface version 24.
+ */
+export type InteractDeviceActionName = "interactDeviceAction" | "interactApplicationAction";
 
 /**
  * What one action did, as fields: written by ScriptEngine for every action at info and debug level as {counter}-{actionName}-{actionGroup}-result.json, next to its action-log.json, and listed among the action log's supporting_files. The action log is the same for every action; this carries what is specific to each (detect matches, click points, colour scores, OCR text). Source of truth: ScriptEngine/common/logging/action_result.py. Coordinates are pixels of the action's input screenshot unless a field says it is in device coordinates. Every action writes the envelope; an action with nothing of its own has empty fields. Version 2 adds capture: when the action's screenshot was taken and by what. Readers accept both versions.
@@ -353,26 +357,29 @@ export interface KeyboardFields {
   input_at?: InputAt;
 }
 export interface EmptyFields {}
-export interface InteractApplicationResult {
+export interface InteractDeviceResult {
   format: Format;
   version: Version;
   capture?: Capture;
-  action: "interactApplicationAction";
+  action: InteractDeviceActionName;
   action_group: ActionGroup;
   script_counter: ScriptCounter;
   /**
    * Empty in version 1.
    */
-  fields: InteractApplicationFields | EmptyFields;
+  fields: InteractDeviceFields | EmptyFields;
 }
-export interface InteractApplicationFields {
-  application_action?: "start" | "stop";
+export interface InteractDeviceFields {
   /**
-   * applicationName: a package on adb, a program or process name on a desktop.
+   * actionType. start and stop are interactApplicationAction's, in runs of scripts before interface version 24.
    */
-  application?: string;
+  application_action?: "startApplication" | "stopApplication" | "startDevice" | "stopDevice" | "start" | "stop";
   /**
-   * actionPayload, for start: an activity on adb, arguments on a desktop.
+   * applicationName: a package on adb, a program or process name on a desktop. null for startDevice and stopDevice.
+   */
+  application?: string | null;
+  /**
+   * actionPayload, for startApplication: an activity on adb, arguments on a desktop.
    */
   payload?: string | null;
   succeeded?: boolean;
