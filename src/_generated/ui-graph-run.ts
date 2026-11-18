@@ -206,7 +206,9 @@ export interface Event {
       | "move"
       | "key"
       | "startApplication"
-      | "stopApplication";
+      | "stopApplication"
+      | "startDevice"
+      | "stopDevice";
     /**
      * Device coordinates.
      */

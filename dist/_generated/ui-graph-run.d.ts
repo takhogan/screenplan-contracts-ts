@@ -195,7 +195,7 @@ export interface Event {
      * For an input: what it did, in device coordinates.
      */
     input?: {
-        kind?: "click" | "mouseDown" | "mouseUp" | "scroll" | "drag" | "move" | "key" | "startApplication" | "stopApplication";
+        kind?: "click" | "mouseDown" | "mouseUp" | "scroll" | "drag" | "move" | "key" | "startApplication" | "stopApplication" | "startDevice" | "stopDevice";
         /**
          * Device coordinates.
          */
