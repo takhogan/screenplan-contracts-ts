@@ -119,6 +119,25 @@ export interface DetectObjectFields {
          * Matches after merging.
          */
         match_count?: number;
+        /**
+         * How the template's size was chosen: same-size (the capture is the size of the screen the template came from), legacy (another size, matched the old way: the stored size, then the capture stretched to the template's screen), searching (another size, nothing learned yet for the device: other template sizes are searched on a miss), learned (only the scales learned for the device are tried), exploring (learned scales kept missing: likely others are tried).
+         */
+        scale_mode?: "same-size" | "legacy" | "searching" | "learned" | "exploring";
+        /**
+         * [x, y]: the template's size per its stored size, of the matches, or of the best score on a miss. [1, 1] at the stored size.
+         *
+         * @minItems 2
+         * @maxItems 2
+         */
+        scale?: [number, number];
+        /**
+         * Full-size template matches made (one per scale tried).
+         */
+        scales_tried?: number;
+        /**
+         * A search or an exploration over other template sizes ran.
+         */
+        searched?: boolean;
     };
     matched?: boolean;
     /**
