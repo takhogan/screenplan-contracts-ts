@@ -401,7 +401,14 @@ export interface ImageToTextActionData {
     targetContext?: TargetContext;
     inputExpression?: string;
     outputVarName?: string;
-    conversionEngine?: "tesseractOCR" | "easyOCR";
+    /**
+     * The OCR engine. easyOCR is the name before format 25, which migrates it to paddleOCR; an engine that meets it runs paddleOCR with modelSize small.
+     */
+    conversionEngine?: "tesseractOCR" | "paddleOCR" | "easyOCR";
+    /**
+     * paddleOCR only: the model size, small when missing. The engine picks the models for each size.
+     */
+    modelSize?: "small" | "medium" | "high";
     characterWhiteList?: string;
     targetType?: "character" | "word" | "sentence" | "page" | "rawLine";
     runMode?: "normal" | "debug";
