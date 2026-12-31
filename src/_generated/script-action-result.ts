@@ -11,6 +11,7 @@ export type ScriptActionResult =
   | ImageToTextResult
   | KeyboardResult
   | InteractDeviceResult
+  | PluginActionResult
   | OtherActionResult;
 export type Format = "screenplan.action-result";
 /**
@@ -410,6 +411,49 @@ export interface InteractDeviceFields {
   payload?: string | null;
   succeeded?: boolean;
   input_at?: InputAt;
+}
+/**
+ * A pluginAction: what the engine records around the plugin's ActionResult. Secrets the plugin read through its context are replaced by *** in params and result.
+ */
+export interface PluginActionResult {
+  format: Format;
+  version: Version;
+  capture?: Capture;
+  action: "pluginAction";
+  action_group: ActionGroup;
+  script_counter: ScriptCounter;
+  fields: PluginActionFields | EmptyFields;
+}
+export interface PluginActionFields {
+  /**
+   * The plugin's name.
+   */
+  plugin: string;
+  /**
+   * The Python distribution that provides it.
+   */
+  distribution?: string | null;
+  plugin_version?: string | null;
+  /**
+   * ActionResult.status.
+   */
+  status: "success" | "failure";
+  /**
+   * The variable ActionResult.output went to.
+   */
+  output_var?: string | null;
+  /**
+   * The names of the other variables the plugin set (ActionResult.variables); never their values.
+   */
+  variables?: string[];
+  /**
+   * The params the plugin ran with, after evaluation, long text cut, secrets as ***.
+   */
+  params?: {};
+  /**
+   * ActionResult.fields: the plugin's own details, secrets as ***.
+   */
+  result?: {};
 }
 /**
  * Actions that do not record fields of their own yet.

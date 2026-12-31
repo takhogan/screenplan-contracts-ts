@@ -1,7 +1,7 @@
 /**
  * What one action did, as fields: written by ScriptEngine for every action at info and debug level as {counter}-{actionName}-{actionGroup}-result.json, next to its action-log.json, and listed among the action log's supporting_files. The action log is the same for every action; this carries what is specific to each (detect matches, click points, colour scores, OCR text). Source of truth: ScriptEngine/common/logging/action_result.py. Coordinates are pixels of the action's input screenshot unless a field says it is in device coordinates. Every action writes the envelope; an action with nothing of its own has empty fields. Version 2 adds capture: when the action's screenshot was taken and by what. Readers accept both versions.
  */
-export type ScriptActionResult = DetectObjectResult | MouseInteractionResult | MouseMoveResult | ColorCompareResult | ImageToTextResult | KeyboardResult | InteractDeviceResult | OtherActionResult;
+export type ScriptActionResult = DetectObjectResult | MouseInteractionResult | MouseMoveResult | ColorCompareResult | ImageToTextResult | KeyboardResult | InteractDeviceResult | PluginActionResult | OtherActionResult;
 export type Format = "screenplan.action-result";
 /**
  * 1: the first release. 2: adds capture, and input_at on the input actions. The rest is unchanged, so a reader of version 2 reads version 1 files too.
@@ -400,6 +400,49 @@ export interface InteractDeviceFields {
     payload?: string | null;
     succeeded?: boolean;
     input_at?: InputAt;
+}
+/**
+ * A pluginAction: what the engine records around the plugin's ActionResult. Secrets the plugin read through its context are replaced by *** in params and result.
+ */
+export interface PluginActionResult {
+    format: Format;
+    version: Version;
+    capture?: Capture;
+    action: "pluginAction";
+    action_group: ActionGroup;
+    script_counter: ScriptCounter;
+    fields: PluginActionFields | EmptyFields;
+}
+export interface PluginActionFields {
+    /**
+     * The plugin's name.
+     */
+    plugin: string;
+    /**
+     * The Python distribution that provides it.
+     */
+    distribution?: string | null;
+    plugin_version?: string | null;
+    /**
+     * ActionResult.status.
+     */
+    status: "success" | "failure";
+    /**
+     * The variable ActionResult.output went to.
+     */
+    output_var?: string | null;
+    /**
+     * The names of the other variables the plugin set (ActionResult.variables); never their values.
+     */
+    variables?: string[];
+    /**
+     * The params the plugin ran with, after evaluation, long text cut, secrets as ***.
+     */
+    params?: {};
+    /**
+     * ActionResult.fields: the plugin's own details, secrets as ***.
+     */
+    result?: {};
 }
 /**
  * Actions that do not record fields of their own yet.
