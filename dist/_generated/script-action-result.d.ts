@@ -322,7 +322,14 @@ export interface ImageToTextResult {
     fields: ImageToTextFields;
 }
 export interface ImageToTextFields {
-    engine?: "tesseractOCR" | "easyOCR";
+    /**
+     * The engine that read the text. easyOCR appears only in run logs from engines before PaddleOCR replaced it.
+     */
+    engine?: "tesseractOCR" | "paddleOCR" | "easyOCR";
+    /**
+     * paddleOCR: the model size that ran.
+     */
+    modelSize?: "small" | "medium" | "high";
     input?: InputArea;
     /**
      * The steps applied to the input before OCR, in order.
