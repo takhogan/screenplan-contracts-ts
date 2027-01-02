@@ -12,7 +12,7 @@ export type RunResultStatus =
   | "needs_user"
   | "error";
 /**
- * PLUGIN_UNAVAILABLE: the script holds a pluginAction whose plugin is not installed on the host, or is installed but not on its allowlist; the script failed to load and no action ran. The message names the plugin and the script.
+ * PLUGIN_UNAVAILABLE: the script holds a pluginAction whose plugin is not installed on the host, or is installed but not on its allowlist; the script failed to load and no action ran. The message names the plugin and the script. VERSION_TOO_NEW: a script the run loads is in a newer script format than this engine runs; no action ran. The message names both formats.
  */
 export type RunErrorCode =
   | "SCRIPT_FAILED"
@@ -24,6 +24,7 @@ export type RunErrorCode =
   | "SCRIPT_NOT_FOUND"
   | "INPUT_INVALID"
   | "PLUGIN_UNAVAILABLE"
+  | "VERSION_TOO_NEW"
   | "ENGINE_ERROR";
 
 /**
