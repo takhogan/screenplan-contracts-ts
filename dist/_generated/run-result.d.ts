@@ -3,9 +3,9 @@
  */
 export type RunResultStatus = "passed" | "failed" | "timed_out" | "cancelled" | "needs_approval" | "needs_user" | "error";
 /**
- * PLUGIN_UNAVAILABLE: the script holds a pluginAction whose plugin is not installed on the host, or is installed but not on its allowlist; the script failed to load and no action ran. The message names the plugin and the script.
+ * PLUGIN_UNAVAILABLE: the script holds a pluginAction whose plugin is not installed on the host, or is installed but not on its allowlist; the script failed to load and no action ran. The message names the plugin and the script. VERSION_TOO_NEW: a script the run loads is in a newer script format than this engine runs; no action ran. The message names both formats.
  */
-export type RunErrorCode = "SCRIPT_FAILED" | "TIMEOUT" | "CANCELLED" | "NEEDS_APPROVAL" | "NEEDS_USER" | "DEVICE_UNAVAILABLE" | "SCRIPT_NOT_FOUND" | "INPUT_INVALID" | "PLUGIN_UNAVAILABLE" | "ENGINE_ERROR";
+export type RunErrorCode = "SCRIPT_FAILED" | "TIMEOUT" | "CANCELLED" | "NEEDS_APPROVAL" | "NEEDS_USER" | "DEVICE_UNAVAILABLE" | "SCRIPT_NOT_FOUND" | "INPUT_INVALID" | "PLUGIN_UNAVAILABLE" | "VERSION_TOO_NEW" | "ENGINE_ERROR";
 /**
  * run-result.json: the machine-readable result of one script run, written by the engine beside outputs.json in every run folder however the run ends, and printed by `screenplan run --json`. The one run contract the CLI, the host's run routes, MCP and the adapters return.
  */
