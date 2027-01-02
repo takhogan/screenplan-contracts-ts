@@ -54,7 +54,8 @@ export type ScriptAction = {
     | "calendarAction"
     | "userSecretManagementAction"
     | "interactDeviceAction"
-    | "interactApplicationAction";
+    | "interactApplicationAction"
+    | "pluginAction";
   /**
    * UI-only: icon descriptor (one of imageIcon|symbolIcon|svgIcon|textIcon|customIcon|blankIcon|gridIcon). Image references are persisted as relative paths or null.
    */

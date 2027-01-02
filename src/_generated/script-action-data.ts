@@ -407,7 +407,14 @@ export interface ImageToTextActionData {
   targetContext?: TargetContext;
   inputExpression?: string;
   outputVarName?: string;
-  conversionEngine?: "tesseractOCR" | "easyOCR";
+  /**
+   * The OCR engine. easyOCR is the name before format 25, which migrates it to paddleOCR; an engine that meets it runs paddleOCR with modelSize small.
+   */
+  conversionEngine?: "tesseractOCR" | "paddleOCR" | "easyOCR";
+  /**
+   * paddleOCR only: the model size, small when missing. The engine picks the models for each size.
+   */
+  modelSize?: "small" | "medium" | "high";
   characterWhiteList?: string;
   targetType?: "character" | "word" | "sentence" | "page" | "rawLine";
   runMode?: "normal" | "debug";
@@ -655,5 +662,37 @@ export interface InteractDeviceActionData {
    * For startApplication and stopApplication: a package on adb, a program or process name on a desktop. Unused for startDevice and stopDevice.
    */
   applicationName?: string;
+  [k: string]: unknown;
+}
+/**
+ * pluginAction: runs a plugin action, a Python package with an entry point in the group screenplan.actions (ScriptEngine docs/plugins.md). The plugin gives a JSON Schema for its params; the editor builds the action's form from it, so a new plugin needs no editor release. A host runs only the plugins installed there and on its allowlist; a script holding a pluginAction for any other fails to load with PLUGIN_UNAVAILABLE, naming the plugin.
+ */
+export interface PluginActionData {
+  /**
+   * actionData.targetSystem. From interface version 23, the slot the action acts on (SlotName), 'host' (always this controller's own screen, never bound), 'none' (no device) or '' (= device0). Up to version 22, a SystemName driver type; readers migrate those (python and kvm to desktop0, or python to host in a script that mixes python and kvm; adb and ios to phone0).
+   */
+  targetSystem: string | ("host" | "none" | "") | ("python" | "adb" | "kvm" | "ios" | "none");
+  /**
+   * The plugin's name: its entry point's name, and the name on the allowlist.
+   */
+  plugin: string;
+  /**
+   * The plugin's own actionData, checked at run time against the installed plugin's schema. A property its schema marks x-screenplan-input expression holds a Python expression, template holds text with {expression} parts; any other holds the value itself. Never a secret's value: a property marked x-screenplan-secret names a secret, read through the secret lookup when the action runs.
+   */
+  params?: {
+    [k: string]: unknown;
+  };
+  /**
+   * The variable the plugin's output goes to; blank for none. An accessibility locator's output is a match in detectObject's shape, so a mouse action whose input expression names this variable clicks on it.
+   */
+  outputVarName?: string;
+  /**
+   * The plugin's params schema as the editor last read it from a host: a copy, so the form can be shown with no host. The engine always uses the installed plugin's own.
+   */
+  pluginSchema?: {} | null;
+  /**
+   * The plugin's version the editor last saw. Informational.
+   */
+  pluginVersion?: string | null;
   [k: string]: unknown;
 }

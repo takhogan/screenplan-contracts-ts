@@ -12,7 +12,7 @@ export interface EventCheckResult {
    */
   ok: boolean;
   /**
-   * 1 for a text without the grammar 2 header that doesn't look like grammar 2 (answered with one error, grammar-1-not-accepted), else 2.
+   * Always 2: every event is grammar 2, with or without the optional `# ScreenPlan event (grammar 2)` header. 1 is no longer answered (it was text without the header, read as grammar 1, which no longer runs).
    */
   grammar: 1 | 2;
   errors: Diagnostic[];

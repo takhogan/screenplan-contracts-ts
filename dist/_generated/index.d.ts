@@ -2,6 +2,8 @@ export * as common from "./common";
 export * as event_check_result from "./event-check-result";
 export * as event_status from "./event-status";
 export * as host_notes from "./host-notes";
+export * as plugin_list from "./plugin-list";
+export * as run_result from "./run-result";
 export * as script_action_artifacts from "./script-action-artifacts";
 export * as script_action_data from "./script-action-data";
 export * as script_action_log from "./script-action-log";
